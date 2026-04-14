@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Case</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #e9eef5, #f7f9fc);
+            min-height: 100vh;
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar {
+            width: 100%;
+            background: #2c3e50;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .navbar .logo {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar .user {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+            margin-left: 15px;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        /* ================= PAGE ================= */
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 60px);
+        }
+
+        .card {
+            width: 420px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border: 1px solid #eef1f5;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1f2d3d;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #34495e;
+            margin-top: 10px;
+            display: block;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+            border: 1px solid #d6dbe3;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fafbfc;
+        }
+
+        select:focus {
+            border-color: #2c3e50;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44,62,80,0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1a252f;
+            transform: translateY(-1px);
+        }
+
+        .messages {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            background: #fdecea;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #f5c6cb;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 NAVBAR -->
+<div class="navbar">
+    <div class="logo">⚖️ Law Firm System</div>
+
+    <div style="display:flex; align-items:center;">
+        <div class="user">
+            👨‍⚖️ {{ request.user.username }}
+        </div>
+
+        <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="container">
+
+    <div class="card">
+
+        <h2>Select Case</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Choose Case</label>
+            <select name="case">
+                {% for case in cases %}
+                    <option value="{{ case.id }}">
+                        {{ case.title }} 
+                        ({{ case.plaintiff.name }} vs {{ case.defendant.name }})
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Select Role</label>
+            <select name="role">
+                <option value="PLAINTIFF">Plaintiff</option>
+                <option value="DEFENDANT">Defendant</option>
+            </select>
+
+            <button type="submit">Access Case</button>
+        </form>
+
+        <div class="messages">
+            {% for message in messages %}
+                <div class="error">{{ message }}</div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

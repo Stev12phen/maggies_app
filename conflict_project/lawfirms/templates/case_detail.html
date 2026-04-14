@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Case Detail</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2f7, #f8fafc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 500px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border: 1px solid #eef1f5;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 24px;
+            color: #1f2d3d;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #34495e;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .box {
+            background: #f7f9fc;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e6e9ef;
+        }
+
+        .party {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: #f9fbfd;
+            border-radius: 8px;
+            border: 1px solid #e6e9ef;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .value {
+            color: #555;
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            text-decoration: none;
+            background: #2c3e50;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #1a252f;
+            transform: translateY(-1px);
+        }
+
+        .header {
+            text-align: center;
+            font-size: 13px;
+            color: #7a8a9a;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        Law Firm Case Management System
+    </div>
+
+    <div class="card">
+
+        <h2>{{ case.title }}</h2>
+
+        <div class="section-title">Case Description</div>
+        <div class="box">
+            <p>{{ case.description }}</p>
+        </div>
+
+        <div class="section-title">Parties Involved</div>
+
+        <div class="party">
+            <span class="label">Plaintiff</span>
+            <span class="value">{{ case.plaintiff.name }}</span>
+        </div>
+
+        <div class="party">
+            <span class="label">Defendant</span>
+            <span class="value">{{ case.defendant.name }}</span>
+        </div>
+
+        <a class="back-btn" href="{% url 'select_case' %}">← Back to Cases</a>
+
+    </div>
+</div>
+
+</body>
+</html>
